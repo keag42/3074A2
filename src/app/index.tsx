@@ -64,6 +64,16 @@ function HomeScreen({ navigation }) {
   );
 }
 
+function AboutScreen({ navigation }) {
+
+    return (
+        <View style={styles.center}>
+            <Text>Student : 101543441</Text>
+            <Text>Name: Keagan Cameron</Text>
+        </View>
+    );
+}
+
 export default function App() {
   return (
     <NavigationContainer>
@@ -76,20 +86,21 @@ export default function App() {
             headerStyle: { backgroundColor: '#6200ee' },
             headerTintColor: '#fff',
             headerTitleStyle: { fontWeight: 'bold' },
-            // Custom left button
-            headerLeft: () => (
-              <TouchableOpacity onPress={() => alert('Menu pressed')}>
-                <Text style={{ color: '#fff', marginRight: 10, marginLeft: 10, }}>Menu</Text>
-              </TouchableOpacity>
-            ),
-            // Custom right button
+
+
             headerRight: () => (
-              <TouchableOpacity onPress={() => alert('Search pressed')}>
-                <Text style={{ color: '#fff', marginRight: 10 }}>Search</Text>
-              </TouchableOpacity>
+                <TouchableOpacity onPress={() => navigation.navigate('About')}>
+                    <Text style={{ color: '#fff', marginRight: 10 }}>About</Text>
+                </TouchableOpacity>
             ),
           }}
         />
+
+          <Stack.Screen
+              name="About"
+              component={AboutScreen}
+              options={{ title: 'About' }}
+          />
       </Stack.Navigator>
     </NavigationContainer>
   );
