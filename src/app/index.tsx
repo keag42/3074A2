@@ -2,13 +2,64 @@ import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { useState } from 'react';
+import { TextInput } from 'react-native';
+
 
 const Stack = createNativeStackNavigator();
 
 function HomeScreen({ navigation }) {
+    const [hoursWorked, setHoursWorked] = useState('');
+    const [hourlyRate, setHourlyRate] = useState('');
+    const [taxRate, setTaxRate] = useState('');
+    let pay = 0
+    let overtimePay =0
+    let totalPay = 0
+    let tax = 0
+
+    let hoursWorkedNum = Number(hoursWorked)
+    let hourlyRateNum = Number(hourlyRate)
+    let taxRateNum = Number(taxRate)
+
+    if (hoursWorkedNum <= 40) {
+        pay = hoursWorkedNum * hourlyRateNum
+    }
+    else{
+        pay = 40*hourlyRateNum
+        overtimePay = (hoursWorkedNum-40)*hourlyRateNum*1.5
+    }
+    totalPay = pay+overtimePay
+    tax = pay*taxRateNum
+
   return (
     <View style={styles.center}>
-      <Text>Home Screen</Text>
+      <Text>Number of hours Worked</Text>
+        <TextInput
+            value={hoursWorked}
+            onChangeText={setHoursWorked}
+            placeholder="enter hours worked"
+            style={{ borderWidth: 1, padding: 8 }}
+        />
+      <Text>Hourly Rate</Text>
+        <TextInput
+              value={hourlyRate}
+              onChangeText={setHourlyRate}
+              placeholder="enter hourly rate"
+              style={{ borderWidth: 1, padding: 8 }}
+          />
+      <Text>Tax Rate</Text>
+        <TextInput
+            value={taxRate}
+            onChangeText={setTaxRate}
+            placeholder="enter tax rate as decimal"
+            style={{ borderWidth: 1, padding: 8 }}
+        />
+
+
+        <Text>Pay: ${pay}</Text>
+        <Text>Overtime Pay: ${overtimePay}</Text>
+        <Text>Total Pay: ${totalPay}</Text>
+        <Text>Tax: ${tax}</Text>
     </View>
   );
 }
