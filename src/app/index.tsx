@@ -109,7 +109,7 @@ function CustomDrawerContent({ navigation }: DrawerContentComponentProps) {
   };
 
   return (
-    <DrawerContentScrollView style={styles.drawerContent}>
+    <DrawerContentScrollView style={{ flex: 1, backgroundColor: "#fff" }}>
       <DrawerItem label="Home" onPress={() => goTo('Home')} />
       <DrawerItem label="About" onPress={() => goTo('About')} />
     </DrawerContentScrollView>
@@ -119,10 +119,13 @@ export default function App() {
   return (
     <NavigationContainer>
       <Drawer.Navigator
+        drawerContent={(props) => <CustomDrawerContent {...props} />}
         screenOptions={{
           headerStyle: { backgroundColor: '#6200ee' },
           headerTintColor: '#fff',
           headerTitleStyle: { fontWeight: 'bold' },
+          drawerPosition: 'left',
+          drawerType: 'front',
           drawerStyle: { backgroundColor: '#fff', width: 280 },
           drawerContentStyle: { backgroundColor: '#fff' },
           drawerContentContainerStyle: { backgroundColor: '#fff' },
@@ -150,5 +153,7 @@ const styles = StyleSheet.create({
   button: { marginTop: 12, padding: 8 },
   buttonText: { color: '#6200ee', fontWeight: 'bold' },
 });
+
+
 
 
