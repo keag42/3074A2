@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, TextInput } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
-import { createDrawerNavigator, type DrawerScreenProps } from '@react-navigation/drawer';
+import { createDrawerNavigator, DrawerContentScrollView, DrawerItem, type DrawerContentComponentProps, type DrawerScreenProps } from '@react-navigation/drawer';
 
 type RootDrawerParamList = {
   Home: undefined;
@@ -102,6 +102,19 @@ function AboutScreen() {
   );
 }
 
+function CustomDrawerContent({ navigation }: DrawerContentComponentProps) {
+  const goTo = (screen: 'Home' | 'About') => {
+    navigation.navigate(screen);
+    navigation.closeDrawer();
+  };
+
+  return (
+    <DrawerContentScrollView style={styles.drawerContent}>
+      <DrawerItem label="Home" onPress={() => goTo('Home')} />
+      <DrawerItem label="About" onPress={() => goTo('About')} />
+    </DrawerContentScrollView>
+  );
+}
 export default function App() {
   return (
     <NavigationContainer>
@@ -110,7 +123,12 @@ export default function App() {
           headerStyle: { backgroundColor: '#6200ee' },
           headerTintColor: '#fff',
           headerTitleStyle: { fontWeight: 'bold' },
+          drawerStyle: { backgroundColor: '#fff', width: 280 },
+          drawerContentStyle: { backgroundColor: '#fff' },
+          drawerContentContainerStyle: { backgroundColor: '#fff' },
           drawerActiveTintColor: '#6200ee',
+          drawerInactiveTintColor: '#333',
+          drawerLabelStyle: { fontSize: 16 },
         }}
       >
         <Drawer.Screen name="Home" component={HomeScreen}
@@ -132,3 +150,5 @@ const styles = StyleSheet.create({
   button: { marginTop: 12, padding: 8 },
   buttonText: { color: '#6200ee', fontWeight: 'bold' },
 });
+
+
