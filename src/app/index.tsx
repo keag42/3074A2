@@ -5,10 +5,19 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useState } from 'react';
 import { TextInput } from 'react-native';
 
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-const Stack = createNativeStackNavigator();
+type RootStackParamList = {
+    Home: undefined;
+    About: undefined;
+};
 
-function HomeScreen({ navigation }) {
+
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
+type HomeScreenProps = NativeStackScreenProps<RootStackParamList, 'Home'>;
+
+function HomeScreen({ navigation } :HomeScreenProps) {
     const [hoursWorked, setHoursWorked] = useState('');
     const [hourlyRate, setHourlyRate] = useState('');
     const [taxRate, setTaxRate] = useState('');
@@ -17,9 +26,36 @@ function HomeScreen({ navigation }) {
     let totalPay = 0
     let tax = 0
 
+    const handleHoursChange = (text: string) => {
+
+
+        if (text !== '' && Number.isNaN(Number(text))) {
+            alert('Must be numbers');
+            return;
+        }
+        setHoursWorked(text);
+    };
+    const handleHourlyRateChange = (text: string) => {
+
+        if (text !== '' && Number.isNaN(Number(text))) {
+            alert('Must be numbers');
+            return;
+        }
+        setHourlyRate(text);
+    };
+    const handleTaxRateChange = (text: string) => {
+        if (text !== '' && Number.isNaN(Number(text))) {
+            alert('Must be numbers');
+            return;
+        }
+        setTaxRate(text);
+    };
+
+
     let hoursWorkedNum = Number(hoursWorked)
     let hourlyRateNum = Number(hourlyRate)
     let taxRateNum = Number(taxRate)
+
 
     if (hoursWorkedNum <= 40) {
         pay = hoursWorkedNum * hourlyRateNum
@@ -36,21 +72,21 @@ function HomeScreen({ navigation }) {
       <Text>Number of hours Worked</Text>
         <TextInput
             value={hoursWorked}
-            onChangeText={setHoursWorked}
+            onChangeText={handleHoursChange}
             placeholder="enter hours worked"
             style={{ borderWidth: 1, padding: 8 }}
         />
       <Text>Hourly Rate</Text>
         <TextInput
               value={hourlyRate}
-              onChangeText={setHourlyRate}
+              onChangeText={handleHourlyRateChange}
               placeholder="enter hourly rate"
               style={{ borderWidth: 1, padding: 8 }}
           />
       <Text>Tax Rate</Text>
         <TextInput
             value={taxRate}
-            onChangeText={setTaxRate}
+            onChangeText={handleTaxRateChange}
             placeholder="enter tax rate as decimal"
             style={{ borderWidth: 1, padding: 8 }}
         />
@@ -81,19 +117,17 @@ export default function App() {
         <Stack.Screen
           name="Home"
           component={HomeScreen}
-          options={{
-            title: 'Assignment 2, 3074',
-            headerStyle: { backgroundColor: '#6200ee' },
-            headerTintColor: '#fff',
-            headerTitleStyle: { fontWeight: 'bold' },
-
-
-            headerRight: () => (
-                <TouchableOpacity onPress={() => navigation.navigate('About')}>
-                    <Text style={{ color: '#fff', marginRight: 10 }}>About</Text>
-                </TouchableOpacity>
-            ),
-          }}
+          options={({ navigation }) => ({
+              title: 'Assignment 2, 3074',
+              headerStyle: { backgroundColor: '#6200ee' },
+              headerTintColor: '#fff',
+              headerTitleStyle: { fontWeight: 'bold' },
+              headerRight: () => (
+                  <TouchableOpacity onPress={() => navigation.navigate('About')}>
+                      <Text style={{ color: '#fff', marginRight: 10 }}>About</Text>
+                  </TouchableOpacity>
+              ),
+          })}
         />
 
           <Stack.Screen
